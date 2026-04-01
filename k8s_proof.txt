@@ -1,0 +1,38 @@
+--- Task 1: nodeName Pod ---
+NAME            READY   STATUS    RESTARTS   AGE     IP            NODE       NOMINATED NODE   READINESS GATES
+static-pinned   1/1     Running   0          3m40s   10.244.0.59   minikube   <none>           <none>
+
+--- Task 2: NodeSelector & Pending Status ---
+NAME            READY   STATUS    RESTARTS   AGE   IP            NODE       NOMINATED NODE   READINESS GATES
+selector-demo   1/1     Running   0          32m   10.244.0.60   minikube   <none>           <none>
+NAME               READY   STATUS    RESTARTS   AGE
+pending-selector   0/1     Pending   0          8m48s
+
+--- Task 3: NoExecute Eviction Proof ---
+
+--- Task 4: Node Affinity ---
+NAME            READY   STATUS    RESTARTS   AGE   IP             NODE       NOMINATED NODE   READINESS GATES
+affinity-demo   1/1     Running   0          10m   10.244.0.101   minikube   <none>           <none>
+
+--- Task 5: QoS Classes Verification ---
+affinity-demo	BestEffort
+apache-deployment-75647b779-6c6km	BestEffort
+apache-deployment-75647b779-gldsg	BestEffort
+besteffort-pod	BestEffort
+burstable-pod	Burstable
+guaranteed-pod	Guaranteed
+nginx-dep-68df76fb7-fl89t	BestEffort
+nginx-dep-68df76fb7-l7ctd	BestEffort
+nginx-dep-68df76fb7-mc26h	BestEffort
+nginx-dep-68df76fb7-qkbgs	BestEffort
+nginx-dep-68df76fb7-tr4bm	BestEffort
+nginx-deployment-677749454d-5wh9k	BestEffort
+nginx-deployment-677749454d-m269b	BestEffort
+
+--- Task 6: DaemonSet Verification ---
+NAME           DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE
+node-monitor   1         1         1       1            1           <none>          2m50s
+node-monitor-h7l2f                  1/1     Running   0          2m50s   10.244.0.105   minikube   <none>           <none>
+
+--- Task 7: Static Pod Proof ---
+static-nginx-minikube               1/1     Running   0          33s     10.244.0.107   minikube   <none>           <none>
